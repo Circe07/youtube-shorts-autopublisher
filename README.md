@@ -1,63 +1,63 @@
-# Autopublicador de YouTube Shorts
+# YouTube Shorts Autopublisher
 
-Script en Python para programar Shorts desde una carpeta local, sin repetir videos ya usados.
+Python script to schedule and upload Shorts from a local folder, without reusing videos that were already scheduled.
 
-## Que hace
+## What it does
 
-- Lee videos de una carpeta local.
-- Usa como titulo el nombre del archivo con prefijo de taza de cafe (`☕ `).
-- Deja descripcion vacia.
-- Programa publicaciones a las `07:00`, `14:00` y `21:00` en zona `America/Chicago`.
-- Arranca desde la fecha indicada y luego continua dia por dia.
-- Evita repetir videos gracias a `published_videos.json`.
+- Reads videos from a local folder.
+- Uses the filename as the title with a coffee cup prefix (`☕ `).
+- Leaves description empty.
+- Schedules uploads at `07:00`, `14:00`, and `21:00` in the `America/Chicago` timezone.
+- Starts from the date you provide and then continues day by day.
+- Avoids reposting videos using `published_videos.json`.
 
-## Requisitos
+## Requirements
 
-- Python 3.10+ recomendado.
-- Proyecto de Google Cloud con YouTube Data API v3 habilitada.
-- Archivo OAuth de escritorio `client_secret.json`.
+- Python 3.10+ recommended.
+- Google Cloud project with YouTube Data API v3 enabled.
+- Desktop OAuth credentials file named `client_secret.json`.
 
-## Instalacion
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Uso
+## Usage
 
-1. Coloca `client_secret.json` en la carpeta del proyecto.
-2. Modo simple (interactivo, te pregunta carpeta y fecha):
+1. Place `client_secret.json` in the project folder.
+2. Simple interactive mode (asks for folder and date):
 
 ```bash
 python autopublisher.py
 ```
 
-Tambien puedes ejecutar con doble clic el archivo:
+You can also run it by double-clicking:
 
 ```bash
 publicar_shorts.bat
 ```
 
-3. Modo con parametros:
+3. Parameter mode:
 
 ```bash
-python autopublisher.py --videos-dir "C:\ruta\mis_shorts" --start-date 2026-05-07
+python autopublisher.py --videos-dir "C:\path\to\my_shorts" --start-date 2026-05-07
 ```
 
-Opciones utiles:
+Useful options:
 
-- `--token-file token.json` (por defecto `token.json`)
-- `--state-file published_videos.json` (por defecto `published_videos.json`)
-- `--dry-run` para ver planificacion sin subir
+- `--token-file token.json` (default: `token.json`)
+- `--state-file published_videos.json` (default: `published_videos.json`)
+- `--dry-run` to preview the schedule without uploading
 
-Ejemplo dry run:
+Dry-run example:
 
 ```bash
-python autopublisher.py --videos-dir "C:\ruta\mis_shorts" --start-date 2026-05-07 --dry-run
+python autopublisher.py --videos-dir "C:\path\to\my_shorts" --start-date 2026-05-07 --dry-run
 ```
 
-## Notas
+## Notes
 
-- En la primera ejecucion se abrira el flujo OAuth en el navegador para autorizar tu canal.
-- YouTube exige que `publishAt` sea una fecha/hora futura; por eso el script salta horarios pasados automaticamente.
-- Si un archivo ya figura en `published_videos.json`, no se vuelve a programar.
+- On first run, an OAuth flow opens in your browser to authorize your YouTube channel.
+- YouTube requires `publishAt` to be a future datetime, so the script automatically skips past slots.
+- If a file already appears in `published_videos.json`, it will not be scheduled again.
