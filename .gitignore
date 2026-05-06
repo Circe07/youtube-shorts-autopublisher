@@ -1,0 +1,17 @@
+# Python cache/virtual env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OAuth and local credentials
+client_secret.json
+token.json
+*.credentials.json
+
+# Local runtime state
+published_videos.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
